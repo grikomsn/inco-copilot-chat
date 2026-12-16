@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.10
+
+### Patch Changes
+
+- 9d39078: Refresh the bundled public Inco model catalog and route controls. The catalog now lists eight routes: `kimi-k3`, `glm-5.3`, and `glm-5.3:fast` left the public catalog and `kimi-k3.1-pro:standard` joined it. Live probes on 2026-12-16 confirmed that `kimi-k3.1-pro:standard` accepts all seven reasoning efforts, has a working `none` Off switch, and supports structured function calls including forced tool choice.
+- 84a35f0: Forward tool-result images and tighten error details
+  
+  - Vision models now receive images returned by tools after every parallel tool call settles; text-only models keep a placeholder.
+  - HTTP errors show only a bounded, provider-authored message from structured error bodies; raw response bodies are never echoed.
+  
+  Shared provider plumbing now comes from the copilot-chat-kit submodule, so fixes land in every Copilot Chat provider extension at once.
+
 ## 1.0.9
 
 ### Patch Changes
