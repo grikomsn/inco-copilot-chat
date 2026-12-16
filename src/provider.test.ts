@@ -40,7 +40,7 @@ function json(value: unknown): Response {
   return new Response(JSON.stringify(value), { headers: { "content-type": "application/json" } });
 }
 
-function setup(stream: string, catalog: unknown = { data: [{ id: "kimi-k3" }] }, holdOpen = false): {
+function setup(stream: string, catalog: unknown = { data: [{ id: "kimi-k3.1-pro:standard" }] }, holdOpen = false): {
   provider: InstanceType<typeof Provider>; requests: RequestInit[]; cancelled: () => boolean;
 } {
   const requests: RequestInit[] = [];
@@ -73,15 +73,15 @@ const userMessage = { role: 1, content: [new TextPart("public fixture")] } as un
 const options: vscode.ProvideLanguageModelChatResponseOptions = { toolMode: 1, requestInitiator: "test" };
 
 test("routing filter updates discovery and blocks stale selections without discarding the complete catalog", async () => {
-  const { provider, requests } = setup("", { data: [{ id: "kimi-k3" }, { id: "glm-5.3" }, { id: "unknown:fast" }] });
+  const { provider, requests } = setup("", { data: [{ id: "kimi-k3.1-pro:standard" }, { id: "glm-5.3-flash" }, { id: "unknown:fast" }] });
   const prepare = (): Promise<import("./provider").IncoModel[]> => provider.provideLanguageModelChatInformation(
     { configuration: { apiKey: "entry-fixture" } }, token);
   const before = await prepare();
   assert.equal(before.length, 3);
-  const relayed = before.find((model) => model.rawModelId === "glm-5.3")!;
+  const relayed = before.find((model) => model.rawModelId === "glm-5.3-flash")!;
   try {
     configurationValues.set("incoServedOnly", true);
-    assert.deepEqual((await prepare()).map((model) => model.rawModelId), ["kimi-k3"]);
+    assert.deepEqual((await prepare()).map((model) => model.rawModelId), ["kimi-k3.1-pro:standard"]);
     await assert.rejects(provider.provideLanguageModelChatResponse(relayed, [userMessage], options, { report() {} }, token), /hidden by the Inco-served-only filter/);
     assert.equal(requests.length, 0);
     configurationValues.set("incoServedOnly", false);
